@@ -1,6 +1,6 @@
 import { getClient, type PreviewParams } from '@optimizely/cms-sdk';
 import { OptimizelyComponent, withAppContext } from '@optimizely/cms-sdk/react/server';
-import { PreviewComponent } from '@optimizely/cms-sdk/react/client';
+import { NextPreviewComponent } from '@optimizely/cms-sdk/react/nextjs';
 import Script from 'next/script';
 
 // Preview is always per-request (preview tokens, draft versions) — never cached.
@@ -17,8 +17,9 @@ type Props = {
  * Site chrome comes from app/preview/layout (mirroring how the catch-all gets
  * it from app/[locale]/layout).
  *
- * Uses PreviewComponent from /react/client (the docs' NextPreviewComponent lives
- * at @optimizely/cms-sdk/next, which is NOT exported in the installed v2.0.0).
+ * Uses NextPreviewComponent from /react/nextjs (SDK v3+): soft-refreshes via
+ * router.refresh() on save instead of a full reload, and retries CMS media with
+ * the preview token (cmsUrl).
  */
 async function Page({ searchParams }: Props) {
   const params = (await searchParams) as unknown as PreviewParams;
@@ -35,7 +36,7 @@ async function Page({ searchParams }: Props) {
   return (
     <>
       <Script src={injectorSrc} strategy="afterInteractive" />
-      <PreviewComponent />
+      <NextPreviewComponent cmsUrl={process.env.OPTIMIZELY_CMS_URL} />
       {relativePath && (
         <a
           href={`http://localhost:${port}${relativePath}`}

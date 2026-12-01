@@ -1,7 +1,7 @@
 ---
 name: optimizely-nextjs-cms
 description: >-
-  Reference patterns for wiring Optimizely CMS SaaS (@optimizely/cms-sdk v2) into
+  Reference patterns for wiring Optimizely CMS SaaS (@optimizely/cms-sdk v3) into
   a Next.js 16 App Router app. Use when implementing the app/[locale]/[[...slug]]
   catch-all, locale clean-URLs via proxy.ts (the Next 16 replacement for
   Middleware), Optimizely Graph fetching (getContentByPath/getPreviewContent),
@@ -13,8 +13,8 @@ description: >-
 
 # Optimizely CMS SaaS on Next.js 16 (App Router)
 
-Implementation guidance + reference code for `@optimizely/cms-sdk` v2 and
-`@optimizely/cms-cli` v2. **Verify APIs against source before emitting code**:
+Implementation guidance + reference code for `@optimizely/cms-sdk` v3 and
+`@optimizely/cms-cli` v3. **Verify APIs against source before emitting code**:
 Next 16 docs in `node_modules/next/dist/docs/`; SDK guides in `/docs`. The notes
 below were confirmed empirically against this SDK version.
 
@@ -26,8 +26,10 @@ Repo specifics: app dir is `app/` (no `src/`); alias `@/* → ./*`; CMS code und
 
 ## Verified gotchas (read first)
 
-- **No `@optimizely/cms-sdk/next` export in v2.0.0.** The docs' `NextPreviewComponent`
-  doesn't resolve — use `PreviewComponent` from `@optimizely/cms-sdk/react/client`.
+- **`NextPreviewComponent` lives at `@optimizely/cms-sdk/react/nextjs` (v3+).** There is
+  no `@optimizely/cms-sdk/next` export. It soft-refreshes via `router.refresh()`; pass
+  `cmsUrl={process.env.OPTIMIZELY_CMS_URL}` so CMS media is retried with the preview token.
+  (In v2 only `PreviewComponent` from `/react/client` existed.)
 - **Default-locale URLs are CLEAN once a hostname is configured.** With a CMS
   Hostname set (e.g. `http://localhost:3000`), Graph indexes the default locale's
   `_metadata.url.default` WITHOUT a locale prefix (e.g. `/vb-demo/`), sets
@@ -123,7 +125,7 @@ export default withAppContext(Page);
 // app/preview/page.tsx
 import { getClient, type PreviewParams } from '@optimizely/cms-sdk';
 import { OptimizelyComponent, withAppContext } from '@optimizely/cms-sdk/react/server';
-import { PreviewComponent } from '@optimizely/cms-sdk/react/client'; // NOT /next (unexported)
+import { NextPreviewComponent } from '@optimizely/cms-sdk/react/nextjs'; // v3+; NOT /next
 import Script from 'next/script';
 
 export const dynamic = 'force-dynamic';
@@ -135,7 +137,7 @@ async function Page({ searchParams }: { searchParams: Promise<Record<string, str
   return (
     <>
       <Script src={injector} strategy="afterInteractive" />
-      <PreviewComponent />
+      <NextPreviewComponent cmsUrl={process.env.OPTIMIZELY_CMS_URL} />
       <OptimizelyComponent content={content} />
     </>
   );
