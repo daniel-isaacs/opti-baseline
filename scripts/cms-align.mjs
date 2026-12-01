@@ -74,7 +74,10 @@ async function loadLocalTypes() {
   // remember which file defines which type (the prefix lint needs it).
   const realLog = console.log;
   console.log = (...parts) => {
-    const m = /Content Type (\S+) found in (\S+)/.exec(parts.join(' '));
+    // The CLI colours the key and path with chalk when stdout is a TTY, so strip the ANSI codes first
+    // (otherwise the captured key is "\e[1mPage\e[22m" and never matches a type key).
+    const plain = parts.join(' ').replace(/\x1b\[[0-9;]*m/g, '');
+    const m = /Content Type (\S+) found in (\S+)/.exec(plain);
     if (m) FILE_OF_TYPE.set(m[1], m[2].replace(/^\.\//, ''));
   };
   try {
@@ -191,13 +194,14 @@ async function lintSources() {
 function lintTypes(localTypes, knownKeys, sitePrefix) {
   const findings = [];
   // L6 — every site-owned type carries the site prefix (all sites share one CMS, so an unprefixed
-  // key collides sooner or later). Baseline types (defined in files that exist on main) are exempt.
+  // key collides sooner or later). Baseline types are exempt: Page and RichTextBlock are shared by
+  // every demo, so they are always exempt by key; so is anything defined in a file that exists on main.
   if (sitePrefix) {
     const base = baselineFiles();
-    const fallback = new Set(['Page', 'RichTextBlock']);
+    const shared = new Set(['Page', 'RichTextBlock']);
     for (const t of localTypes) {
       const file = FILE_OF_TYPE.get(t.key);
-      const isBaseline = base ? Boolean(file && base.has(file)) : fallback.has(t.key);
+      const isBaseline = shared.has(t.key) || Boolean(file && base?.has(file));
       if (!isBaseline && !t.key.startsWith(sitePrefix)) {
         findings.push({
           level: 'error',

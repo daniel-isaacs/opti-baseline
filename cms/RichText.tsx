@@ -8,6 +8,9 @@ export const RichTextContentType = contentType({
   displayName: 'Rich Text (Prose)',
   description: 'Editorial narrative and formatted prose block.',
   compositionBehaviors: ['elementEnabled', 'sectionEnabled'],
+  // Explicit on purpose: CLI v3 otherwise defaults a `_component` to mayContainTypes ['*'], which would
+  // drift from the shared CMS type (pushed with []) and change it for every demo.
+  mayContainTypes: [],
   properties: {
     Intent: {
       type: 'string',
