@@ -25,7 +25,7 @@ yarn site:new acme --prefix Acme --name "Acme Corp" --opp Acme
 | Argument | Meaning |
 |---|---|
 | `acme` | Branch name, lowercase with hyphens. Must not exist locally or on `origin`. |
-| `--prefix Acme` | PascalCase prefix for this site's content types (`AcmeHeroBlock`, `[ACME] Hero Banner`). Must be unused in the CMS. |
+| `--prefix Acme` | Prefix for this site's content types (`AcmeHeroBlock`, `[ACME] Hero Banner`). Any case, 2-12 letters/digits, starting with a letter. Must be unused in the CMS. |
 | `--name "Acme Corp"` | Display name for the start page, CMS application and asset folder. |
 | `--opp Acme` | The opportunity folder under your `Opps` root. The site is created at `Opps/Acme/opti-baseline-acme` (the folder is created if missing). Without it, a folder named like the branch is used. |
 | `--host`, `--port`, `--dir`, `--from` | Optional overrides. Defaults: `<branch>.<your domain>`, lowest free port from 3035 that no other checkout under `Opps` uses, `Opps/<opp>/opti-baseline-<branch>`, `main`. `--dir <absolute path>` replaces `--opp`. |
