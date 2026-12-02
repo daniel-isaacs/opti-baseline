@@ -100,6 +100,24 @@ export const MtrMediaTextDisplayTemplate = displayTemplate({
   },
 });
 
+export const MtrPageHeaderDisplayTemplate = displayTemplate({
+  key: 'MtrPageHeaderDefault',
+  displayName: '[MTR] Page Header',
+  isDefault: true,
+  contentType: 'MtrPageHeader',
+  settings: {
+    imagePosition: {
+      displayName: 'Image Position',
+      editor: 'select' as const,
+      sortOrder: 10,
+      choices: {
+        right: { displayName: 'Right', sortOrder: 1 },
+        left: { displayName: 'Left', sortOrder: 2 },
+      },
+    },
+  },
+});
+
 export const MtrStatsDisplayTemplate = displayTemplate({
   key: 'MtrStatsDefault',
   displayName: '[MTR] Stats',
@@ -134,6 +152,7 @@ export const mtrDisplayTemplates = [
   MtrCardGridDisplayTemplate,
   MtrLinkListDisplayTemplate,
   MtrMediaTextDisplayTemplate,
+  MtrPageHeaderDisplayTemplate,
   MtrStatsDisplayTemplate,
   MtrCtaBannerDisplayTemplate,
 ];

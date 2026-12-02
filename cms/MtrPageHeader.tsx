@@ -1,11 +1,13 @@
 import { contentType, type ContentProps } from '@optimizely/cms-sdk';
 import { getPreviewUtils } from '@optimizely/cms-sdk/react/server';
 import { compositionNode, imageSrc } from './mtrShared';
+import type { MtrPageHeaderDisplayTemplate } from './MtrDisplayTemplates';
 
 /**
  * Interior page hero in the v2 mockup language: a navy band with the hero's decorative
  * rings, yellow section tag, big white heading and intro, and the page photo in a rounded
- * card on the right (stacked on mobile).
+ * card beside it (stacked below the text on mobile).
+ * Image position (right by default, or left) comes from the MtrPageHeaderDefault display template.
  */
 export const MtrPageHeaderContentType = contentType({
   key: 'MtrPageHeader',
@@ -23,18 +25,22 @@ export const MtrPageHeaderContentType = contentType({
   },
 });
 
-type Props = { content: ContentProps<typeof MtrPageHeaderContentType> };
+type Props = {
+  content: ContentProps<typeof MtrPageHeaderContentType>;
+  displaySettings?: Partial<ContentProps<typeof MtrPageHeaderDisplayTemplate>>;
+};
 
-export default function MtrPageHeader({ content }: Props) {
+export default function MtrPageHeader({ content, displaySettings }: Props) {
   const { pa } = getPreviewUtils(content);
   const img = imageSrc(content.Image);
+  const imageLeft = displaySettings?.imagePosition === 'left';
 
   return (
     <section {...pa(compositionNode(content))} className="relative overflow-hidden bg-ml-navy text-white">
       <span aria-hidden="true" className="pointer-events-none absolute -left-40 -top-56 h-[640px] w-[640px] rounded-full border-[56px] border-[rgba(142,185,239,.10)]" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-64 left-[30%] h-[420px] w-[420px] rounded-full border-2 border-[rgba(196,228,91,.35)]" />
       <div className={`ml-container relative grid items-center gap-10 py-12 lg:py-16 ${img ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14' : ''}`}>
-        <div className="flex max-w-[720px] flex-col gap-5">
+        <div className={`flex max-w-[720px] flex-col gap-5 ${img && imageLeft ? 'lg:order-2' : ''}`}>
           {content.Eyebrow ? (
             <span {...pa('Eyebrow')} className="ml-tag">
               {content.Eyebrow}
@@ -50,7 +56,7 @@ export default function MtrPageHeader({ content }: Props) {
           ) : null}
         </div>
         {img ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] shadow-[0_30px_60px_-24px_rgba(0,0,0,.45)]">
+          <div className={`relative aspect-[16/10] overflow-hidden rounded-[24px] shadow-[0_30px_60px_-24px_rgba(0,0,0,.45)] ${imageLeft ? 'lg:order-1' : ''}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img {...pa('Image')} src={img} alt={content.ImageAlt ?? ''} className="absolute inset-0 h-full w-full object-cover" />
           </div>
