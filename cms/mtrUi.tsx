@@ -148,6 +148,45 @@ export function Tick() {
   );
 }
 
+/**
+ * The outer frame of a block. Placed directly on the page, a block is its own full-width band: background,
+ * vertical padding and the page gutter. Placed inside a Visual Builder section column, the section already
+ * provides all three, so the block renders just its content (`inColumn`, from the composition node the
+ * grid attaches to elements; absent for blocks placed directly on the page).
+ */
+export function Shell({
+  attrs,
+  inColumn,
+  bg = 'bg-white',
+  padding = 'py-14 lg:py-24',
+  sectionClass = '',
+  containerClass = '',
+  id,
+  children,
+}: {
+  attrs?: object;
+  inColumn: boolean;
+  bg?: string;
+  padding?: string;
+  sectionClass?: string;
+  containerClass?: string;
+  id?: string;
+  children: ReactNode;
+}) {
+  if (inColumn) {
+    return (
+      <div {...attrs} id={id} className={`w-full min-w-0 ${containerClass}`}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <section {...attrs} id={id} className={`${bg} ${padding} ${sectionClass}`}>
+      <div className={`ml-container ${containerClass}`}>{children}</div>
+    </section>
+  );
+}
+
 /** A section wrapper with the standard vertical rhythm and page gutter. */
 export function Section({
   children,

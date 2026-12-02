@@ -52,6 +52,20 @@ export default function RichText({ content }: Props) {
   const { pa } = getPreviewUtils(content);
   const block = (content as { __composition?: { key: string } }).__composition;
 
+  // Inside a section column the section provides the band, so render just the text.
+  if (block) {
+    return (
+      <div {...pa(block)} className="w-full">
+        <div
+          {...pa('Body')}
+          className="prose max-w-none text-[17px] leading-relaxed prose-headings:font-extrabold prose-headings:tracking-[-0.025em] prose-h2:text-[32px] prose-h3:text-xl prose-a:font-bold prose-li:my-1"
+        >
+          <RichTextRenderer content={content.Body?.json} />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <section {...pa(block)} className="w-full bg-white py-12 lg:py-16">
       <div

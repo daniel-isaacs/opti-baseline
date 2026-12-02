@@ -179,7 +179,7 @@
     font-size: 32px;
     line-height: 1.05;
     letter-spacing: -0.035em;
-    color: var(--color-ml-navy);
+    color: var(--mtr-heading, var(--color-ml-navy));
     text-wrap: balance;
   }
   @media (min-width: 1024px) {
@@ -257,7 +257,7 @@
   .ml-arrow-link {
     font-size: 16px;
     font-weight: 700;
-    color: var(--color-ml-link);
+    color: var(--mtr-link, var(--color-ml-link));
     white-space: nowrap;
     text-underline-offset: 4px;
   }
@@ -314,6 +314,93 @@
   .ml-prose a {
     color: var(--color-ml-link);
     font-weight: 700;
+  }
+
+  /*
+   * Section / row / column layout (Visual Builder).
+   * A section (or a navy column surface) sets the "tone" variables below; the elements placed inside it
+   * (heading, text, buttons, stats...) read them, so the same element looks right on white, on light blue
+   * and on navy without knowing where it sits.
+   */
+  .mtr-section,
+  .mtr-surface-card,
+  .mtr-surface-wash {
+    --mtr-heading: #003d73;
+    --mtr-text: #2d2d2d;
+    --mtr-bold: #2d2d2d;
+    --mtr-muted: #5c6b7a;
+    --mtr-link: #006bcf;
+    --mtr-stat: #003d73;
+    --mtr-card: #ffffff;
+    --mtr-card-bd: #e6eaf0;
+    --mtr-btn1-bg: #0075de;
+    --mtr-btn1-fg: #ffffff;
+    --mtr-btn1-hover: #005fb8;
+    --mtr-btn2: #003d73;
+    --mtr-btn2-fg-hover: #ffffff;
+  }
+  .mtr-section[data-tone="dark"],
+  .mtr-surface-navy {
+    --mtr-heading: #ffffff;
+    --mtr-text: #dbe6f3;
+    --mtr-bold: #ffffff;
+    --mtr-muted: #b9cbe0;
+    --mtr-link: #ffd700;
+    --mtr-stat: #c4e45b;
+    --mtr-card: rgba(255, 255, 255, 0.08);
+    --mtr-card-bd: rgba(255, 255, 255, 0.15);
+    --mtr-btn1-bg: #ffd700;
+    --mtr-btn1-fg: #003d73;
+    --mtr-btn1-hover: #ffffff;
+    --mtr-btn2: #ffffff;
+    --mtr-btn2-fg-hover: #003d73;
+  }
+  .mtr-surface-card {
+    background: #fff;
+    border: 1px solid var(--color-ml-line);
+    border-radius: 22px;
+    box-shadow: var(--shadow-ml-card);
+  }
+  .mtr-surface-wash {
+    background: var(--color-ml-wash);
+    border-radius: 22px;
+  }
+  .mtr-surface-navy {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ml-navy);
+    border-radius: 22px;
+    color: #fff;
+  }
+  .mtr-text {
+    color: var(--mtr-text, #2d2d2d);
+  }
+  .mtr-btn-1 {
+    background: var(--mtr-btn1-bg, #0075de);
+    color: var(--mtr-btn1-fg, #fff);
+  }
+  .mtr-btn-1:hover {
+    background: var(--mtr-btn1-hover, #005fb8);
+  }
+  .mtr-btn-2 {
+    border: 2px solid var(--mtr-btn2, #003d73);
+    color: var(--mtr-btn2, #003d73);
+    background: transparent;
+  }
+  .mtr-btn-2:hover {
+    background: var(--mtr-btn2, #003d73);
+    color: var(--mtr-btn2-fg-hover, #fff);
+  }
+  .mtr-section .prose,
+  .mtr-col .prose {
+    --tw-prose-body: var(--mtr-text, #2d2d2d);
+    --tw-prose-headings: var(--mtr-heading, #003d73);
+    --tw-prose-links: var(--mtr-link, #006bcf);
+    --tw-prose-bold: var(--mtr-bold, #2d2d2d);
+    --tw-prose-bullets: var(--mtr-muted, #5c6b7a);
+    --tw-prose-counters: var(--mtr-muted, #5c6b7a);
+    --tw-prose-quotes: var(--mtr-heading, #003d73);
+    --tw-prose-hr: var(--mtr-card-bd, #e6eaf0);
   }
 
   /* Ticket highlights (CMS rich text list) with green tick bullets. */

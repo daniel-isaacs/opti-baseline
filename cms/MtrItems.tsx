@@ -90,7 +90,8 @@ export const MtrCardContentType = contentType({
   key: 'MtrCard',
   baseType: '_component',
   displayName: '[MTR] Card',
-  description: 'A teaser card: image, eyebrow, heading, short text and link. Optional round badge and accent marker.',
+  description: 'A teaser card: image, eyebrow, heading, short text and link. Optional round badge and accent marker. Also usable as an element in a section column.',
+  compositionBehaviors: ['elementEnabled'],
   mayContainTypes: [],
   properties: {
     Eyebrow: { type: 'string', displayName: 'Eyebrow', isLocalized: true, sortOrder: 10 },
@@ -110,7 +111,8 @@ export const MtrLinkItemContentType = contentType({
   key: 'MtrLinkItem',
   baseType: '_component',
   displayName: '[MTR] Link Item',
-  description: 'A text link with optional meta line (e.g. a date) and description.',
+  description: 'A text link with optional meta line (e.g. a date) and description. Also usable as an element in a section column.',
+  compositionBehaviors: ['elementEnabled'],
   mayContainTypes: [],
   properties: {
     Label: { type: 'string', displayName: 'Label', isLocalized: true, sortOrder: 10 },
@@ -124,7 +126,8 @@ export const MtrStatItemContentType = contentType({
   key: 'MtrStatItem',
   baseType: '_component',
   displayName: '[MTR] Stat Item',
-  description: 'A headline number with a label, e.g. 59% / of riders travel across county lines.',
+  description: 'A headline number with a label, e.g. 59% / of riders travel across county lines. Also usable as an element in a section column.',
+  compositionBehaviors: ['elementEnabled'],
   mayContainTypes: [],
   properties: {
     Value: { type: 'string', displayName: 'Value', isLocalized: true, sortOrder: 10 },
@@ -136,7 +139,8 @@ export const MtrFaqItemContentType = contentType({
   key: 'MtrFaqItem',
   baseType: '_component',
   displayName: '[MTR] FAQ Item',
-  description: 'One question and answer.',
+  description: 'One question and answer. Also usable as an element in a section column.',
+  compositionBehaviors: ['elementEnabled'],
   mayContainTypes: [],
   properties: {
     Question: { type: 'string', displayName: 'Question', isLocalized: true, sortOrder: 10 },
@@ -252,7 +256,8 @@ export const MtrEventItemContentType = contentType({
   key: 'MtrEventItem',
   baseType: '_component',
   displayName: '[MTR] Event',
-  description: 'A dated event with the line that serves it, e.g. NOV 15 / Daisy Chain Fields.',
+  description: 'A dated event with the line that serves it, e.g. NOV 15 / Daisy Chain Fields. Also usable as an element in a section column.',
+  compositionBehaviors: ['elementEnabled'],
   mayContainTypes: [],
   properties: {
     Month: { type: 'string', displayName: 'Month', description: 'e.g. NOV', isLocalized: true, sortOrder: 10 },
@@ -269,7 +274,8 @@ export const MtrSupportItemContentType = contentType({
   key: 'MtrSupportItem',
   baseType: '_component',
   displayName: '[MTR] Support Option',
-  description: 'A customer-service card: icon, title, text and a link (Call us, Chat, Lost & found, FAQs).',
+  description: 'A customer-service card: icon, title, text and a link (Call us, Chat, Lost & found, FAQs). Also usable as an element in a section column.',
+  compositionBehaviors: ['elementEnabled'],
   mayContainTypes: [],
   properties: {
     Title: { type: 'string', displayName: 'Title', isLocalized: true, sortOrder: 10 },

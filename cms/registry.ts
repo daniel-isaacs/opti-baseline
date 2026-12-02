@@ -51,6 +51,28 @@ import MtrScheduleList, { MtrScheduleListContentType } from './MtrScheduleList';
 import MtrTicketFinder, { MtrTicketFinderContentType } from './MtrTicketFinder';
 import MtrEventPromo, { MtrEventPromoContentType } from './MtrEventPromo';
 import MtrSupport, { MtrSupportContentType } from './MtrSupport';
+// Visual Builder layout: section (container) and the elements that go in its columns.
+import MtrSection, { MtrSectionContentType } from './MtrSection';
+import {
+  MtrHeading,
+  MtrHeadingContentType,
+  MtrImage,
+  MtrImageContentType,
+  MtrButtons,
+  MtrButtonsContentType,
+  MtrNumberCard,
+  MtrNumberCardContentType,
+  MtrAlertSignup,
+  MtrAlertSignupContentType,
+  MtrSearchCard,
+  MtrSearchCardContentType,
+  MtrCardElement,
+  MtrStatElement,
+  MtrSupportElement,
+  MtrEventElement,
+  MtrLinkElement,
+  MtrFaqElement,
+} from './MtrElements';
 
 /**
  * Single configuration + registration point for the Optimizely SDK.
@@ -122,6 +144,14 @@ export const registeredContentTypes = [
   MtrTicketFinderContentType,
   MtrEventPromoContentType,
   MtrSupportContentType,
+  // Layout: section + elements
+  MtrSectionContentType,
+  MtrHeadingContentType,
+  MtrImageContentType,
+  MtrButtonsContentType,
+  MtrNumberCardContentType,
+  MtrAlertSignupContentType,
+  MtrSearchCardContentType,
 ];
 
 initContentTypeRegistry(registeredContentTypes);
@@ -153,5 +183,19 @@ initReactComponentRegistry({
     MtrTicketFinder,
     MtrEventPromo,
     MtrSupport,
+    // Layout: section + elements. MtrCard / MtrStatItem / MtrSupportItem / MtrEventItem / MtrLinkItem / MtrFaqItem are item types that can also be placed as elements.
+    MtrSection,
+    MtrHeading,
+    MtrImage,
+    MtrButtons,
+    MtrNumberCard,
+    MtrAlertSignup,
+    MtrSearchCard,
+    MtrCard: MtrCardElement,
+    MtrStatItem: MtrStatElement,
+    MtrSupportItem: MtrSupportElement,
+    MtrEventItem: MtrEventElement,
+    MtrLinkItem: MtrLinkElement,
+    MtrFaqItem: MtrFaqElement,
   },
 });

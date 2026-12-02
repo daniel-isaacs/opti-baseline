@@ -41,7 +41,7 @@ type Props = {
   content: ContentProps<typeof MtrCardGridContentType>;
   displaySettings?: Partial<ContentProps<typeof MtrCardGridDisplayTemplate>>;
 };
-type Card = NonNullable<NonNullable<Props['content']['Cards']>[number]>;
+export type Card = NonNullable<NonNullable<Props['content']['Cards']>[number]>;
 
 function CardBody({ card, big = false }: { card: Card; big?: boolean }) {
   return (
@@ -71,7 +71,7 @@ function Badge({ card }: { card: Card }) {
   );
 }
 
-function CardItem({ card, big = false, minH = 'min-h-[200px]' }: { card: Card; big?: boolean; minH?: string }) {
+export function CardItem({ card, big = false, minH = 'min-h-[200px]' }: { card: Card; big?: boolean; minH?: string }) {
   const src = imageSrc(card.Image);
   return (
     <a {...anchorProps(card.Url)} className="ml-card relative flex h-full flex-col overflow-hidden text-ml-ink">
@@ -87,7 +87,7 @@ function CardItem({ card, big = false, minH = 'min-h-[200px]' }: { card: Card; b
   );
 }
 
-function TileItem({ card }: { card: Card }) {
+export function TileItem({ card }: { card: Card }) {
   const src = imageSrc(card.Image);
   return (
     <a {...anchorProps(card.Url)} className="group relative block aspect-[4/3] overflow-hidden rounded-[24px] bg-ml-navy shadow-ml-card transition-shadow hover:shadow-ml-lift">
@@ -104,7 +104,7 @@ function TileItem({ card }: { card: Card }) {
   );
 }
 
-function IconItem({ card, dark }: { card: Card; dark: boolean }) {
+export function IconItem({ card, dark }: { card: Card; dark: boolean }) {
   const src = imageSrc(card.Image);
   return (
     <a

@@ -1,6 +1,7 @@
 import { contentType, type ContentProps } from '@optimizely/cms-sdk';
 import { getPreviewUtils } from '@optimizely/cms-sdk/react/server';
 import { anchorProps, compositionNode } from './mtrShared';
+import { Shell } from './mtrUi';
 import type { MtrCtaBannerDisplayTemplate } from './MtrDisplayTemplates';
 
 /** Call-to-action band in a 32px rounded panel with a decorative circle (e.g. "Track your train"). */
@@ -32,12 +33,12 @@ const THEMES = {
 
 export default function MtrCtaBanner({ content, displaySettings }: Props) {
   const { pa } = getPreviewUtils(content);
+  const inColumn = !!compositionNode(content);
   const theme = (displaySettings?.theme ?? 'yellow') as keyof typeof THEMES;
   const t = THEMES[theme] ?? THEMES.yellow;
 
   return (
-    <section {...pa(compositionNode(content))} className="bg-white py-8 lg:py-12">
-      <div className="ml-container">
+    <Shell attrs={pa(compositionNode(content))} inColumn={inColumn} padding="py-8 lg:py-12">
         <div className={`relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[32px] px-7 py-9 md:flex-row md:items-center lg:px-12 lg:py-12 ${t.panel}`}>
           <span aria-hidden="true" className={`pointer-events-none absolute -bottom-32 -right-20 h-72 w-72 rounded-full ${t.ring}`} />
           <div className="relative flex flex-col gap-2">
@@ -56,7 +57,6 @@ export default function MtrCtaBanner({ content, displaySettings }: Props) {
             </a>
           ) : null}
         </div>
-      </div>
-    </section>
+    </Shell>
   );
 }

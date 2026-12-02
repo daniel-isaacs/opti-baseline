@@ -2,6 +2,7 @@ import { contentType, type ContentProps } from '@optimizely/cms-sdk';
 import { getPreviewUtils } from '@optimizely/cms-sdk/react/server';
 import { RichText as RichTextRenderer } from '@optimizely/cms-sdk/react/richText';
 import { anchorProps, backgroundClass, compositionNode, imageSrc } from './mtrShared';
+import { Shell } from './mtrUi';
 import type { MtrMediaTextDisplayTemplate } from './MtrDisplayTemplates';
 
 /** Image beside rich text with an optional button (mockup "Free Ride Day" composition: rounded photo, tag, 44px heading). */
@@ -31,12 +32,18 @@ type Props = {
 export default function MtrMediaText({ content, displaySettings }: Props) {
   const { pa } = getPreviewUtils(content);
   const img = imageSrc(content.Image);
-  const bg = backgroundClass(displaySettings?.background);
+  const inColumn = !!compositionNode(content);
+  const bg = inColumn ? { section: '', dark: false } : backgroundClass(displaySettings?.background);
   const imageRight = displaySettings?.imagePosition === 'right';
 
   return (
-    <section {...pa(compositionNode(content))} className={`${bg.section} py-12 lg:py-20`}>
-      <div className={`ml-container grid items-center gap-10 ${img ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16' : ''}`}>
+    <Shell
+      attrs={pa(compositionNode(content))}
+      inColumn={inColumn}
+      bg={bg.section}
+      padding="py-12 lg:py-20"
+      containerClass={`grid items-center gap-10 ${img ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16' : ''}`}
+    >
         {img ? (
           <div className={`relative aspect-[4/3] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(0,40,77,.55)] ${imageRight ? 'lg:order-2' : ''}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,7 +75,6 @@ export default function MtrMediaText({ content, displaySettings }: Props) {
             </a>
           ) : null}
         </div>
-      </div>
-    </section>
+    </Shell>
   );
 }
