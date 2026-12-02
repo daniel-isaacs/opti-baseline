@@ -1,70 +1,360 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/*
+ * Metrolink Trains theme (Southern California Regional Rail Authority).
+ * Source of truth: the Metrolink website concept mockups v2 (desktop + mobile), whose inline
+ * styles give the exact values below. Fonts: Montserrat (body + headings) and Oswald (uppercase
+ * tags), loaded in app/layout.tsx.
+ *
+ * Metrolink is a light-only site, so there is no dark-mode override.
+ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2d2d2d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-display: var(--font-body);
+  --font-tag: var(--font-tag);
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", "Courier New", monospace;
 
   /*
    * ┌──────────────────────────────────────────────────────────────────────┐
-   * │  REBRAND HERE.  This is the whole colour theme for the site.          │
-   * │  The Tailwind `blue-*` scale is remapped, so chrome and blocks that   │
-   * │  use `bg-blue-950`, `text-blue-800`, etc. all reskin when you edit    │
-   * │  these ~11 hex values. Set blue-950 = your darkest brand colour and   │
-   * │  blue-800 = your primary; the rest are tints/shades between.          │
+   * │  REBRAND HERE.  The Tailwind `blue-*` scale is remapped to the       │
+   * │  Metrolink ramp, so chrome and blocks using `bg-blue-900`,           │
+   * │  `text-blue-600` etc. reskin when these values change.               │
+   * │  blue-950 = footer navy, blue-900 = Metrolink navy,                  │
+   * │  blue-600 = action blue; the rest are tints between.                 │
    * └──────────────────────────────────────────────────────────────────────┘
-   *
-   * Optimizely brand green ramp.
-   * Anchors: Dark Fir #08251a (darkest), LFGreen #abff44 (signature accent).
    */
-  --color-blue-950: #08251a; /* Dark Fir — footer / hero background */
-  --color-blue-900: #0d3a29; /* Mid Fir — header bg */
-  --color-blue-800: #197050; /* Light Fir — primary green, links */
-  --color-blue-700: #3ab533; /* Good-to-go */
-  --color-blue-600: #4dc844;
-  --color-blue-500: #62d84f;
-  --color-blue-400: #7ddd3d; /* Grass */
-  --color-blue-300: #91dbda; /* Light Blue — teal accent */
-  --color-blue-200: #abff44; /* LFGreen — signature bright green */
-  --color-blue-100: #d8e4cb; /* Neutral 4 */
-  --color-blue-50:  #e4f0da; /* Neutral 3 — light wash */
+  --color-blue-950: #00213f; /* Footer / deepest navy */
+  --color-blue-900: #003d73; /* Metrolink navy: headings, primary nav */
+  --color-blue-800: #1c5a94; /* Active nav item */
+  --color-blue-700: #005fb8; /* Button hover */
+  --color-blue-600: #0075de; /* Action blue: buttons, links */
+  --color-blue-500: #006bcf; /* Inline arrow links */
+  --color-blue-400: #6db3f8;
+  --color-blue-300: #8eb9ef; /* Sky: tags, active underline */
+  --color-blue-200: #d9e6f4; /* Ticket finder panel */
+  --color-blue-100: #dfe9f5; /* Segmented controls */
+  --color-blue-50:  #e9f1fb; /* Light wash */
 
-  /* Named Optimizely brand tokens for direct use in custom components. */
-  --color-lfgreen:    #abff44;
-  --color-grass:      #7ddd3d;
-  --color-good-to-go: #3ab533;
-  --color-dark-fir:   #08251a;
-  --color-mid-fir:    #0d3a29;
-  --color-light-fir:  #197050;
-  --color-light-blue: #91dbda;
-  --color-neutral-2:  #eff6e9;
-  --color-neutral-3:  #e4f0da;
+  /* Named Metrolink tokens (mockup values). */
+  --color-ml-navy:    #003d73;
+  --color-ml-deep:    #00213f;
+  --color-ml-night:   #00182f; /* Hero photo backdrop */
+  --color-ml-blue:    #0075de;
+  --color-ml-link:    #006bcf;
+  --color-ml-yellow:  #ffd700;
+  --color-ml-amber:   #ffb81d;
+  --color-ml-lime:    #c4e45b;
+  --color-ml-sky:     #8eb9ef;
+  --color-ml-red:     #a32136;
+  --color-ml-ink:     #2d2d2d; /* Body text */
+  --color-ml-muted:   #5c6b7a; /* Secondary text */
+  --color-ml-slate:   #5c6b7a;
+  --color-ml-mist:    #f2f6fb; /* Section backgrounds, utility bar */
+  --color-ml-wash:    #e9f1fb;
+  --color-ml-control: #dfe9f5; /* Segmented control track */
+  --color-ml-panel:   #d9e6f4;
+  --color-ml-line:    #e6eaf0; /* Hairlines, card borders */
+  --color-ml-field:   #7d8b9a; /* Form field borders */
+  --color-ml-mute-bd: #c9d3df;
+  --color-ml-soft:    #dbe6f3; /* Light text on navy */
+
+  /* Line colours (one per Metrolink line). */
+  --color-line-av:    #00af43; /* Antelope Valley */
+  --color-line-vc:    #ffb81d; /* Ventura County */
+  --color-line-oc:    #ff8400; /* Orange County */
+  --color-line-riv:   #682e86; /* Riverside */
+  --color-line-sb:    #a32136; /* San Bernardino */
+  --color-line-pv:    #0071ce; /* 91/Perris Valley */
+  --color-line-ieoc:  #e92076; /* Inland Empire-Orange County */
+  --color-line-arrow: #5c6b7a; /* Arrow */
+
+  --shadow-ml-card: 0 18px 40px -26px rgba(0, 40, 77, 0.45);
+  --shadow-ml-lift: 0 28px 48px -20px rgba(0, 40, 77, 0.4);
+  --shadow-ml-pop:  0 30px 60px -24px rgba(0, 30, 60, 0.45);
+  --shadow-ml-pill: 0 2px 8px rgba(0, 40, 77, 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Base + component styles live in cascade layers so Tailwind utilities
+ * (e.g. `text-white` on an <h2>) still win over them.
+ */
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ml-navy);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Visible keyboard focus everywhere (transit sites are heavily keyboard/AT used). */
+  :focus-visible {
+    outline: 3px solid var(--color-ml-blue);
+    outline-offset: 2px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7785;
+    font-weight: 600;
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-}
+@layer components {
+  /* Page gutter: 1680px content width with 56px side gutters on desktop (mockup). */
+  .ml-container {
+    width: 100%;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .ml-container {
+      padding-inline: 32px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .ml-container {
+      padding-inline: max(56px, calc((100% - 1680px) / 2));
+    }
+  }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
+  /* Section tag: Oswald, uppercase, tracked, on a coloured block (yellow by default). */
+  .ml-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--color-ml-yellow);
+    color: var(--color-ml-navy);
+    font-family: var(--font-tag);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+  }
+  .ml-tag-sky {
+    background: var(--color-ml-sky);
+  }
+  .ml-tag-lime {
+    background: var(--color-ml-lime);
+  }
+  .ml-tag-white {
+    background: #fff;
+  }
+
+  /* Eyebrow without a block (Oswald label inside cards). */
+  .ml-label {
+    font-family: var(--font-tag);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Section heading: 44px / 800 / tight tracking on desktop. */
+  .ml-h2 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--color-ml-navy);
+    text-wrap: balance;
+  }
+  @media (min-width: 1024px) {
+    .ml-h2 {
+      font-size: 44px;
+      line-height: 1;
+    }
+  }
+
+  /* Kept for blocks ported from the reference build. */
+  .ml-heading {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-ml-navy);
+  }
+
+  /* Buttons (pill). */
+  .ml-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    max-width: 100%;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  @media (max-width: 639px) {
+    .ml-btn {
+      white-space: normal;
+      text-align: center;
+      height: auto;
+      min-height: 52px;
+      padding-block: 14px;
+      line-height: 1.25;
+    }
+  }
+  .ml-btn-primary {
+    background: var(--color-ml-blue);
+    color: #fff;
+  }
+  .ml-btn-primary:hover {
+    background: #005fb8;
+  }
+  .ml-btn-outline {
+    border: 2px solid var(--color-ml-navy);
+    color: var(--color-ml-navy);
+    background: transparent;
+  }
+  .ml-btn-outline:hover {
+    background: var(--color-ml-navy);
+    color: #fff;
+  }
+  .ml-btn-yellow {
+    background: var(--color-ml-yellow);
+    color: var(--color-ml-navy);
+  }
+  .ml-btn-yellow:hover {
+    background: #fff;
+  }
+  .ml-btn-white {
+    background: #fff;
+    color: var(--color-ml-navy);
+  }
+  .ml-btn-white:hover {
+    background: var(--color-ml-yellow);
+  }
+
+  /* Inline "→" link. */
+  .ml-arrow-link {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-ml-link);
+    white-space: nowrap;
+    text-underline-offset: 4px;
+  }
+  .ml-arrow-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Elevated white card (destinations, support, find bar). */
+  .ml-card {
+    background: #fff;
+    border: 1px solid var(--color-ml-line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-ml-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  a.ml-card:hover,
+  .ml-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-ml-lift);
+  }
+
+  /* Segmented control (tabs / radio pills on a light blue track). */
+  .ml-seg {
+    display: inline-grid;
+    grid-auto-flow: column;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--color-ml-control);
+  }
+  .ml-seg > * {
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-ml-navy);
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+  .ml-seg > *:hover {
+    background: rgba(255, 255, 255, 0.65);
+  }
+  .ml-seg > [aria-checked="true"],
+  .ml-seg > [aria-selected="true"],
+  .ml-seg > [aria-current="true"] {
+    background: #fff;
+    box-shadow: var(--shadow-ml-pill);
+  }
+
+  /* Rich text inside blocks. */
+  .ml-prose {
+    color: var(--color-ml-ink);
+  }
+  .ml-prose a {
+    color: var(--color-ml-link);
+    font-weight: 700;
+  }
+
+  /* Ticket highlights (CMS rich text list) with green tick bullets. */
+  .mtr-ticks ul,
+  .mtr-ticks ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mtr-ticks li {
+    position: relative;
+    padding-left: 28px;
+  }
+  .mtr-ticks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #00af43 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 10px no-repeat;
+  }
+  .mtr-ticks p {
+    margin: 0;
+  }
+
+  /* Hide scrollbars on horizontal tracks while keeping them scrollable. */
+  .ml-snap {
+    scrollbar-width: none;
+  }
+  .ml-snap::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Always-visible slim scrollbar (day trip ideas list). */
+  .ml-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #7d8b9a #f2f6fb;
+  }
 }

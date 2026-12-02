@@ -53,8 +53,11 @@ export default function RichText({ content }: Props) {
   const block = (content as { __composition?: { key: string } }).__composition;
 
   return (
-    <section {...pa(block)} className="w-full px-6 py-12">
-      <div {...pa('Body')} className="prose mx-auto max-w-3xl">
+    <section {...pa(block)} className="w-full bg-white py-12 lg:py-16">
+      <div
+        {...pa('Body')}
+        className="ml-container prose max-w-none text-[17px] leading-relaxed text-ml-ink prose-headings:font-extrabold prose-headings:tracking-[-0.025em] prose-headings:text-ml-navy prose-h2:text-[32px] prose-h3:text-xl prose-a:font-bold prose-a:text-ml-link prose-strong:text-ml-ink prose-li:my-1 [&>*]:max-w-[880px]"
+      >
         <RichTextRenderer content={content.Body?.json} />
       </div>
     </section>

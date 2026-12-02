@@ -12,6 +12,45 @@ import BlankExperience from './BlankExperience';
 import BlankSection from './BlankSection';
 import Page, { PageContentType } from './Page';
 import RichText, { RichTextContentType } from './RichText';
+import { mtrDisplayTemplates } from './MtrDisplayTemplates';
+
+// Metrolink Trains (Mtr*) item types: rendered by their parent blocks, no component of their own.
+import {
+  MtrAlertItemContentType,
+  MtrSlideContentType,
+  MtrQuickToolContentType,
+  MtrCardContentType,
+  MtrLinkItemContentType,
+  MtrStatItemContentType,
+  MtrFaqItemContentType,
+  MtrMapPinContentType,
+  MtrDayTripContentType,
+  MtrLineItemContentType,
+  MtrTicketOptionContentType,
+  MtrDiscountContentType,
+  MtrEventItemContentType,
+  MtrSupportItemContentType,
+} from './MtrItems';
+// Metrolink Trains blocks ported from the Met* reference build.
+import MtrAlertBar, { MtrAlertBarContentType } from './MtrAlertBar';
+import MtrHeroCarousel, { MtrHeroCarouselContentType } from './MtrHeroCarousel';
+import MtrQuickTools, { MtrQuickToolsContentType } from './MtrQuickTools';
+import MtrCardGrid, { MtrCardGridContentType } from './MtrCardGrid';
+import MtrNewsHighlights, { MtrNewsHighlightsContentType } from './MtrNewsHighlights';
+import MtrLinkList, { MtrLinkListContentType } from './MtrLinkList';
+import MtrStats, { MtrStatsContentType } from './MtrStats';
+import MtrFaq, { MtrFaqContentType } from './MtrFaq';
+import MtrAppPromo, { MtrAppPromoContentType } from './MtrAppPromo';
+import MtrPageHeader, { MtrPageHeaderContentType } from './MtrPageHeader';
+import MtrMediaText, { MtrMediaTextContentType } from './MtrMediaText';
+import MtrCtaBanner, { MtrCtaBannerContentType } from './MtrCtaBanner';
+// Metrolink Trains blocks for the v2 mockup sections.
+import MtrTripHero, { MtrTripHeroContentType } from './MtrTripHero';
+import MtrFindBar, { MtrFindBarContentType } from './MtrFindBar';
+import MtrScheduleList, { MtrScheduleListContentType } from './MtrScheduleList';
+import MtrTicketFinder, { MtrTicketFinderContentType } from './MtrTicketFinder';
+import MtrEventPromo, { MtrEventPromoContentType } from './MtrEventPromo';
+import MtrSupport, { MtrSupportContentType } from './MtrSupport';
 
 /**
  * Single configuration + registration point for the Optimizely SDK.
@@ -28,7 +67,7 @@ import RichText, { RichTextContentType } from './RichText';
  *        - initContentTypeRegistry      → the contentType() definition
  *        - initDisplayTemplateRegistry  → any display template(s)
  *        - initReactComponentRegistry   → map the content type key → component
- *   3. Run `npm run config:push` to push the type(s) to the CMS.
+ *   3. Push it: node --env-file=.env scripts/metrolink/push-types.mjs (Mtr* only).
  */
 const env = requireEnv();
 
@@ -49,11 +88,45 @@ export const registeredContentTypes = [
   PageContentType,
   // Blocks
   RichTextContentType,
+  // Metrolink Trains items
+  MtrAlertItemContentType,
+  MtrSlideContentType,
+  MtrQuickToolContentType,
+  MtrCardContentType,
+  MtrLinkItemContentType,
+  MtrStatItemContentType,
+  MtrFaqItemContentType,
+  MtrMapPinContentType,
+  MtrDayTripContentType,
+  MtrLineItemContentType,
+  MtrTicketOptionContentType,
+  MtrDiscountContentType,
+  MtrEventItemContentType,
+  MtrSupportItemContentType,
+  // Metrolink Trains blocks
+  MtrAlertBarContentType,
+  MtrHeroCarouselContentType,
+  MtrQuickToolsContentType,
+  MtrCardGridContentType,
+  MtrNewsHighlightsContentType,
+  MtrLinkListContentType,
+  MtrStatsContentType,
+  MtrFaqContentType,
+  MtrAppPromoContentType,
+  MtrPageHeaderContentType,
+  MtrMediaTextContentType,
+  MtrCtaBannerContentType,
+  MtrTripHeroContentType,
+  MtrFindBarContentType,
+  MtrScheduleListContentType,
+  MtrTicketFinderContentType,
+  MtrEventPromoContentType,
+  MtrSupportContentType,
 ];
 
 initContentTypeRegistry(registeredContentTypes);
 
-initDisplayTemplateRegistry([]);
+initDisplayTemplateRegistry(mtrDisplayTemplates);
 
 initReactComponentRegistry({
   resolver: {
@@ -62,5 +135,23 @@ initReactComponentRegistry({
     Page,
     // Blocks (resolver key === content-type key)
     RichTextBlock: RichText,
+    MtrAlertBar,
+    MtrHeroCarousel,
+    MtrQuickTools,
+    MtrCardGrid,
+    MtrNewsHighlights,
+    MtrLinkList,
+    MtrStats,
+    MtrFaq,
+    MtrAppPromo,
+    MtrPageHeader,
+    MtrMediaText,
+    MtrCtaBanner,
+    MtrTripHero,
+    MtrFindBar,
+    MtrScheduleList,
+    MtrTicketFinder,
+    MtrEventPromo,
+    MtrSupport,
   },
 });

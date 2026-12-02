@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache';
 import { getClient } from '@optimizely/cms-sdk';
 import { DEFAULT_LOCALE, localizePath } from '@/lib/locales';
 import { siteOrigin } from '@/lib/siteHost';
+import { withGraphRetry } from '@/lib/graphRetry';
 
 /**
  * Main navigation derived from the CMS content tree.
@@ -141,12 +142,16 @@ const fetchNavTree: (host: string | undefined, locale: string) => Promise<NavTre
     const client = getClient();
     const pages: GraphPage[] = [];
     for (let page = 0; page < MAX_PAGES; page++) {
-      const data = (await client.request(QUERY, {
-        host,
-        locale: [locale],
-        limit: PAGE_SIZE,
-        skip: page * PAGE_SIZE,
-      })) as { _Page?: { total?: number; items?: GraphPage[] } } | undefined;
+      const data = (await withGraphRetry(
+        () =>
+          client.request(QUERY, {
+            host,
+            locale: [locale],
+            limit: PAGE_SIZE,
+            skip: page * PAGE_SIZE,
+          }),
+        'navTree',
+      )) as { _Page?: { total?: number; items?: GraphPage[] } } | undefined;
       pages.push(...(data?._Page?.items ?? []));
       if (pages.length >= (data?._Page?.total ?? 0)) break;
     }
