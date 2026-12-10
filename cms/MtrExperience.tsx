@@ -1,11 +1,13 @@
 import { contentType, type ContentProps } from '@optimizely/cms-sdk';
 import { OptimizelyComposition, getPreviewUtils } from '@optimizely/cms-sdk/react/server';
 import { ComponentWrapper } from './wrappers';
+import { jsonLdScripts } from './mtrJsonLd';
 
 /**
  * Metrolink Trains experience: a Visual Builder page (section > row > column > element) with SEO and GEO
  * (AI answer engine) fields. It renders exactly like the shared BlankExperience; the extra fields feed the
- * page <head> (generateMetadata in app/[locale]/[[...slug]]/page.tsx) and, later, the page's JSON-LD.
+ * page <head> (generateMetadata in app/[locale]/[[...slug]]/page.tsx) and the page's JSON-LD (the Page Schema field,
+ * rendered below as <script type="application/ld+json">; see ./mtrJsonLd.ts for the accepted formats).
  *
  * Every field is optional. When one is empty the page keeps today's behaviour (title = page name + site name).
  * Fields sit in the "SEO" property group (key MtrSeo, declared in optimizely.config.mjs).
@@ -117,8 +119,8 @@ export const MtrExperienceContentType = contentType({
     },
     JsonLd: {
       type: 'json',
-      displayName: 'Extra Structured Data (JSON-LD)',
-      description: 'Advanced, optional: one JSON-LD object (or an array of them) added to the page as-is, e.g. an Event or a SpecialAnnouncement. The page and breadcrumb data are generated automatically.',
+      displayName: 'Page Schema (JSON-LD)',
+      description: 'Structured data for search engines and AI answers, added to the page as written. One JSON-LD object or a list of them, as JSON or as JSON text (the GEO Schema Builder agent saves a list of text entries). Entries that are not valid JSON are ignored.',
       isLocalized: true,
       group: SEO,
       sortOrder: 120,
@@ -133,21 +135,29 @@ export default function MtrExperience({ content }: Props) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { pa } = getPreviewUtils(content as any);
   const nodes = content.composition?.nodes ?? [];
+  // Page Schema field -> one <script type="application/ld+json"> per JSON-LD object (none when the field is empty).
+  const schema = jsonLdScripts(content.JsonLd).map((json, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />);
 
   if (nodes.length === 0) {
     return (
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      <main {...pa(content as any)} className="mx-auto my-12 max-w-2xl rounded-lg border border-dashed border-gray-300 p-12 text-center">
-        <p className="text-sm font-medium text-gray-500">This page is empty</p>
-        <p className="mt-1 text-sm text-gray-400">Add a section, split it into rows and columns, then drop elements into them.</p>
-      </main>
+      <>
+        {schema}
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        <main {...pa(content as any)} className="mx-auto my-12 max-w-2xl rounded-lg border border-dashed border-gray-300 p-12 text-center">
+          <p className="text-sm font-medium text-gray-500">This page is empty</p>
+          <p className="mt-1 text-sm text-gray-400">Add a section, split it into rows and columns, then drop elements into them.</p>
+        </main>
+      </>
     );
   }
 
   return (
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <main {...pa(content as any)}>
-      <OptimizelyComposition nodes={nodes} ComponentWrapper={ComponentWrapper} />
-    </main>
+    <>
+      {schema}
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      <main {...pa(content as any)}>
+        <OptimizelyComposition nodes={nodes} ComponentWrapper={ComponentWrapper} />
+      </main>
+    </>
   );
 }
