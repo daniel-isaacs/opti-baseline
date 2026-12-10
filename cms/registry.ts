@@ -10,6 +10,7 @@ import { requireEnv } from '@/lib/env';
 
 import BlankExperience from './BlankExperience';
 import BlankSection from './BlankSection';
+import MtrExperience, { MtrExperienceContentType } from './MtrExperience';
 import Page, { PageContentType } from './Page';
 import RichText, { RichTextContentType } from './RichText';
 import { mtrDisplayTemplates } from './MtrDisplayTemplates';
@@ -108,6 +109,8 @@ export const registeredContentTypes = [
   BlankExperienceContentType,
   BlankSectionContentType,
   PageContentType,
+  // Metrolink Trains page type (Visual Builder + SEO / GEO fields)
+  MtrExperienceContentType,
   // Blocks
   RichTextContentType,
   // Metrolink Trains items
@@ -162,6 +165,7 @@ initReactComponentRegistry({
   resolver: {
     BlankExperience,
     BlankSection,
+    MtrExperience,
     Page,
     // Blocks (resolver key === content-type key)
     RichTextBlock: RichText,

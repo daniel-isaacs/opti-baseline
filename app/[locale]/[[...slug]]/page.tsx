@@ -8,6 +8,7 @@ import { siteOrigin } from '@/lib/siteHost';
 import { siteConfig } from '@/lib/siteConfig';
 import HomePageFallback from '@/app/_components/HomePageFallback';
 import { withGraphRetry } from '@/lib/graphRetry';
+import { buildSeoMetadata, type SeoContent } from '@/lib/seoMetadata';
 
 type Props = {
   params: Promise<{ locale: string; slug?: string[] }>;
@@ -47,17 +48,23 @@ const loadContent = cache(async (locale: string, slug: string[]) => {
 });
 
 /**
- * Per-page <title> from the CMS. The start page uses the site title
- * ("Metrolink Trains | Six counties. None of the traffic."); other pages get "<Page> | Metrolink".
+ * Per-page <head> from the CMS. MtrExperience pages use their SEO fields (meta title / description, social card,
+ * canonical, robots; see lib/seoMetadata.ts). Pages of other types (BlankExperience, Page) keep the original
+ * behaviour: the start page uses the site title, other pages get "<Page> | Metrolink" (or their MetaTitle).
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug = [] } = await params;
   const content = await loadContent(locale, slug);
-  const item = content as { MetaTitle?: string; _metadata?: { displayName?: string } } | undefined;
-  if (slug.length === 0 && !item?.MetaTitle) {
+  const item = content as (SeoContent & { __typename?: string; _metadata?: { displayName?: string; types?: string[] } }) | undefined;
+  const isMtrExperience = item?.__typename === 'MtrExperience' || item?._metadata?.types?.includes('MtrExperience');
+  if (isMtrExperience) {
+    return buildSeoMetadata(item, slug.length === 0, siteConfig, await siteOrigin());
+  }
+  const legacy = item as { MetaTitle?: string; _metadata?: { displayName?: string } } | undefined;
+  if (slug.length === 0 && !legacy?.MetaTitle) {
     return { title: siteConfig.title, description: siteConfig.description };
   }
-  const pageTitle = item?.MetaTitle || item?._metadata?.displayName;
+  const pageTitle = legacy?.MetaTitle || legacy?._metadata?.displayName;
   return {
     title: pageTitle ? `${pageTitle} | ${siteConfig.name}` : siteConfig.title,
   };
