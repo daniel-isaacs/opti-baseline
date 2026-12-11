@@ -51,8 +51,10 @@ export function parseJsonLd(value: unknown): JsonLdObject[] {
  * value can close the script tag or open a comment), and the two line separators JavaScript treats as newlines are
  * escaped too. The result is still valid JSON with the same meaning.
  */
+export function serializeJsonLd(doc: JsonLdObject): string {
+  return JSON.stringify(doc).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+
 export function jsonLdScripts(value: unknown): string[] {
-  return parseJsonLd(value).map((o) =>
-    JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'),
-  );
+  return parseJsonLd(value).map(serializeJsonLd);
 }

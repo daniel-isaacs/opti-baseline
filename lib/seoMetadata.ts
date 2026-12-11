@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
+import { categoryLabel } from '@/cms/mtrNewsConfig';
 
 /**
- * Page <head> metadata from the MtrExperience SEO fields (cms/MtrExperience.tsx).
+ * Page <head> metadata from the SEO fields of the two Metrolink page types:
+ *   - MtrExperience (cms/MtrExperience.tsx): a Visual Builder page
+ *   - MtrNewsArticle (cms/MtrNewsArticle.tsx): a templated news story (pass `{ article: true }`)
  *
  * Every field is optional. With none filled in the result is what the site always produced: the page name +
- * "| Metrolink" as the title, the site description, no robots rule. Pure function: no CMS or Next imports beyond
- * the Metadata type, so it is easy to test.
+ * "| Metrolink" as the title, the site description, no robots rule. A news story also falls back to its own fields
+ * (headline, summary, photo) and is described to social networks and search as an article. Pure function: no CMS or
+ * Next imports beyond the Metadata type, so it is easy to test.
  */
 
 type CmsUrl = { default?: string | null; hierarchical?: string | null } | null | undefined;
@@ -23,6 +27,14 @@ export type SeoContent = {
   NoFollow?: boolean | null;
   _metadata?: { displayName?: string | null } | null;
   composition?: { nodes?: unknown[] | null } | null;
+  // MtrNewsArticle only
+  Headline?: string | null;
+  Summary?: string | null;
+  Category?: string | null;
+  PublishDate?: string | null;
+  UpdatedDate?: string | null;
+  Author?: string | null;
+  HeroImage?: CmsImage;
 };
 
 type Site = { name: string; title: string; description: string };
@@ -53,22 +65,35 @@ function absolute(url: string | undefined, origin: string | undefined): string |
   }
 }
 
-export function buildSeoMetadata(item: SeoContent | undefined, isStartPage: boolean, site: Site, origin?: string): Metadata {
-  const pageName = clean(item?._metadata?.displayName);
+export function buildSeoMetadata(item: SeoContent | undefined, isStartPage: boolean, site: Site, origin?: string, opts: { article?: boolean } = {}): Metadata {
+  const article = Boolean(opts.article);
+  const pageName = (article ? clean(item?.Headline) : undefined) ?? clean(item?._metadata?.displayName);
   const metaTitle = clean(item?.MetaTitle);
 
   // Title: as written when set (authors control the whole title); otherwise "<page name> | Metrolink".
   const title = metaTitle ?? (isStartPage || !pageName ? site.title : `${pageName} | ${site.name}`);
-  const description = clean(item?.MetaDescription) ?? headerIntro(item?.composition?.nodes) ?? (isStartPage ? site.description : undefined);
-  const aiSummary = clean(item?.AiSummary);
+  const description =
+    clean(item?.MetaDescription) ?? (article ? clean(item?.Summary) : undefined) ?? headerIntro(item?.composition?.nodes) ?? (isStartPage ? site.description : undefined);
+  const aiSummary = clean(item?.AiSummary) ?? (article ? clean(item?.Summary) : undefined);
 
   const socialTitle = clean(item?.SocialTitle) ?? title;
   const socialDescription = clean(item?.SocialDescription) ?? description;
-  const image = item?.SocialImage?.url?.default ?? undefined;
+  const image = item?.SocialImage?.url?.default ?? (article ? item?.HeroImage?.url?.default : undefined) ?? undefined;
   const canonical = absolute(item?.CanonicalUrl?.default ?? undefined, origin);
 
   const index = !item?.NoIndex;
   const follow = !item?.NoFollow;
+
+  const og = {
+    siteName: site.name,
+    title: socialTitle,
+    ...(socialDescription ? { description: socialDescription } : {}),
+    ...(image ? { images: [{ url: image }] } : {}),
+  };
+  const published = clean(item?.PublishDate);
+  const modified = clean(item?.UpdatedDate) ?? published;
+  const author = clean(item?.Author) ?? 'Metrolink Media Relations';
+  const section = categoryLabel(item?.Category);
 
   return {
     title,
@@ -76,13 +101,16 @@ export function buildSeoMetadata(item: SeoContent | undefined, isStartPage: bool
     ...(canonical ? { alternates: { canonical } } : {}),
     // Only emit a robots tag when the page departs from the default, so ordinary pages stay unchanged.
     ...(index && follow ? {} : { robots: { index, follow } }),
-    openGraph: {
-      type: 'website',
-      siteName: site.name,
-      title: socialTitle,
-      ...(socialDescription ? { description: socialDescription } : {}),
-      ...(image ? { images: [{ url: image }] } : {}),
-    },
+    openGraph: article
+      ? {
+          ...og,
+          type: 'article',
+          ...(published ? { publishedTime: published } : {}),
+          ...(modified ? { modifiedTime: modified } : {}),
+          authors: [author],
+          ...(section ? { section } : {}),
+        }
+      : { ...og, type: 'website' },
     twitter: {
       card: image ? 'summary_large_image' : 'summary',
       title: socialTitle,

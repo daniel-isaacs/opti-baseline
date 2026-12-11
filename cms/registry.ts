@@ -52,6 +52,9 @@ import MtrScheduleList, { MtrScheduleListContentType } from './MtrScheduleList';
 import MtrTicketFinder, { MtrTicketFinderContentType } from './MtrTicketFinder';
 import MtrEventPromo, { MtrEventPromoContentType } from './MtrEventPromo';
 import MtrSupport, { MtrSupportContentType } from './MtrSupport';
+// Metrolink News: the templated article page and the block that lists the stories.
+import MtrNewsArticle, { MtrNewsArticleContentType } from './MtrNewsArticle';
+import MtrNewsFeed, { MtrNewsFeedContentType } from './MtrNewsFeed';
 // Visual Builder layout: section (container) and the elements that go in its columns.
 import MtrSection, { MtrSectionContentType } from './MtrSection';
 import {
@@ -111,6 +114,8 @@ export const registeredContentTypes = [
   PageContentType,
   // Metrolink Trains page type (Visual Builder + SEO / GEO fields)
   MtrExperienceContentType,
+  // Metrolink News: templated article page
+  MtrNewsArticleContentType,
   // Blocks
   RichTextContentType,
   // Metrolink Trains items
@@ -147,6 +152,7 @@ export const registeredContentTypes = [
   MtrTicketFinderContentType,
   MtrEventPromoContentType,
   MtrSupportContentType,
+  MtrNewsFeedContentType,
   // Layout: section + elements
   MtrSectionContentType,
   MtrHeadingContentType,
@@ -166,6 +172,7 @@ initReactComponentRegistry({
     BlankExperience,
     BlankSection,
     MtrExperience,
+    MtrNewsArticle,
     Page,
     // Blocks (resolver key === content-type key)
     RichTextBlock: RichText,
@@ -187,6 +194,7 @@ initReactComponentRegistry({
     MtrTicketFinder,
     MtrEventPromo,
     MtrSupport,
+    MtrNewsFeed,
     // Layout: section + elements. MtrCard / MtrStatItem / MtrSupportItem / MtrEventItem / MtrLinkItem / MtrFaqItem are item types that can also be placed as elements.
     MtrSection,
     MtrHeading,

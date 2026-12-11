@@ -9,10 +9,15 @@ import { siteConfig } from '@/lib/siteConfig';
 import HomePageFallback from '@/app/_components/HomePageFallback';
 import { withGraphRetry } from '@/lib/graphRetry';
 import { buildSeoMetadata, type SeoContent } from '@/lib/seoMetadata';
+import NewsArticleJsonLd from '@/app/_components/NewsArticleJsonLd';
 
 type Props = {
   params: Promise<{ locale: string; slug?: string[] }>;
 };
+
+type Typed = { __typename?: string; _metadata?: { types?: string[] | null } | null };
+/** True when the Graph item is of the given content type. */
+const isType = (item: Typed | undefined, name: string) => item?.__typename === name || Boolean(item?._metadata?.types?.includes(name));
 
 /**
  * Resolve a CMS page for the given locale + slug, scoped to this site's host.
@@ -56,9 +61,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug = [] } = await params;
   const content = await loadContent(locale, slug);
   const item = content as (SeoContent & { __typename?: string; _metadata?: { displayName?: string; types?: string[] } }) | undefined;
-  const isMtrExperience = item?.__typename === 'MtrExperience' || item?._metadata?.types?.includes('MtrExperience');
-  if (isMtrExperience) {
-    return buildSeoMetadata(item, slug.length === 0, siteConfig, await siteOrigin());
+  const isNewsArticle = isType(item, 'MtrNewsArticle');
+  if (isType(item, 'MtrExperience') || isNewsArticle) {
+    return buildSeoMetadata(item, slug.length === 0, siteConfig, await siteOrigin(), { article: isNewsArticle });
   }
   const legacy = item as { MetaTitle?: string; _metadata?: { displayName?: string } } | undefined;
   if (slug.length === 0 && !legacy?.MetaTitle) {
@@ -82,6 +87,16 @@ async function Page({ params }: Props) {
   if (!content) {
     if (slug.length === 0) return <HomePageFallback />;
     notFound();
+  }
+
+  // News stories: the NewsArticle + breadcrumb structured data is generated from the story's fields.
+  if (isType(content as Typed, 'MtrNewsArticle')) {
+    return (
+      <>
+        <NewsArticleJsonLd content={content as never} origin={await siteOrigin()} />
+        <OptimizelyComponent content={content} />
+      </>
+    );
   }
 
   return <OptimizelyComponent content={content} />;

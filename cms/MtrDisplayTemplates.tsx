@@ -309,6 +309,25 @@ export const MtrButtonsDisplayTemplate = displayTemplate({
   },
 });
 
+/** News Feed block: how the stories are laid out, and the band behind them. */
+export const MtrNewsFeedDisplayTemplate = displayTemplate({
+  key: 'MtrNewsFeedDefault',
+  displayName: '[MTR] News Feed',
+  isDefault: true,
+  contentType: 'MtrNewsFeed',
+  settings: {
+    layout: select('Layout', 10, [
+      ['grid', 'Cards (top story, then a grid)'],
+      ['list', 'Compact list'],
+    ]),
+    background: select('Background', 20, [
+      ['white', 'White'],
+      ['mist', 'Light grey-blue'],
+      ['wash', 'Light blue'],
+    ]),
+  },
+});
+
 /** Every display template, for registry.ts. */
 export const mtrDisplayTemplates = [
   MtrCardGridDisplayTemplate,
@@ -324,4 +343,5 @@ export const mtrDisplayTemplates = [
   MtrHeadingDisplayTemplate,
   MtrImageDisplayTemplate,
   MtrButtonsDisplayTemplate,
+  MtrNewsFeedDisplayTemplate,
 ];

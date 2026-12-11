@@ -32,7 +32,7 @@ export const siteConfig = {
 
   /** Utility row (right-aligned, above the logo row). */
   utilityLinks: [
-    { label: 'News', href: `${ML}/news/`, external: true },
+    { label: 'News', href: '/news/' },
     { label: 'Board Agendas', href: `${ML}/about/board-meetings/agendas-documents/`, external: true },
     { label: 'Get the App', href: `${ML}/ticketsOverview/where-to-buy/mobile-app/`, external: true },
   ] satisfies NavLink[],
@@ -55,9 +55,9 @@ export const siteConfig = {
   /**
    * Primary navigation (navy bar) is built from the CMS content tree (lib/navTree.ts):
    * the start page's child pages. Pages listed here are kept out of it (About is reached
-   * from the audience tabs and the footer, as in the mockup).
+   * from the audience tabs and the footer, as in the mockup; News from the utility row and the footer).
    */
-  mainNavExclude: ['/about/'],
+  mainNavExclude: ['/about/', '/news/'],
   /** Label for the start page (the CMS names it after the site). */
   homeNavLabel: 'Home',
   /** Metrolink's nav has no "Home" item: the logo links home. */
@@ -132,7 +132,7 @@ export const siteConfig = {
       links: [
         { label: 'About us', href: '/about/agency/' },
         { label: 'Board agendas', href: `${ML}/about/board-meetings/agendas-documents/`, external: true },
-        { label: 'News', href: `${ML}/news/`, external: true },
+        { label: 'News', href: '/news/' },
         { label: 'Careers', href: '/about/careers/' },
         { label: 'Doing business', href: `${ML}/doing-business`, external: true },
         { label: 'Partners', href: `${ML}/corporate-partners/corporate-partner-program/`, external: true },
