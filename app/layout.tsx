@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Oswald } from "next/font/google";
 import Script from "next/script";
 import OptimizelyActivation from "./_components/OptimizelyActivation";
+import OdpTag from "./_components/OdpTag";
 import DevQuickLinks from "./_components/DevQuickLinks";
 import { siteConfig } from "@/lib/siteConfig";
 import "./globals.css";
@@ -30,6 +31,12 @@ export const metadata: Metadata = {
 // (it ends up in a client-side script URL), so it uses the NEXT_PUBLIC_ prefix.
 // When unset, the snippet is simply not loaded — the app runs without it.
 const WEB_SNIPPET_ID = process.env.NEXT_PUBLIC_OPTIMIZELY_WEB_SNIPPET_ID;
+
+// Optimizely Data Platform (ODP) tracker ID (the "public key"; never the private key). Public by design: it is part of
+// the tag URL. Checked against a strict pattern because it is written into an inline script. When unset or malformed,
+// the ODP tag is simply not loaded.
+const ODP_TRACKER_ID = process.env.NEXT_PUBLIC_ODP_TRACKER_ID?.trim();
+const ODP_ENABLED = Boolean(ODP_TRACKER_ID && /^[A-Za-z0-9_-]{10,64}$/.test(ODP_TRACKER_ID));
 
 export default function RootLayout({
   children,
@@ -68,6 +75,8 @@ export default function RootLayout({
             <OptimizelyActivation />
           </>
         )}
+        {/* Optimizely Data Platform tag + a page view on every client-side navigation (not on /preview). */}
+        {ODP_ENABLED && <OdpTag trackerId={ODP_TRACKER_ID!} />}
       </body>
     </html>
   );

@@ -434,6 +434,7 @@ const ENV_ROWS: [setting: string, purpose: React.ReactNode, who: string][] = [
     'Facilitator / site:new',
   ],
   ['NEXT_PUBLIC_OPTIMIZELY_WEB_SNIPPET_ID', 'Optional. Turns on Optimizely Web Experimentation.', 'Optional'],
+  ['NEXT_PUBLIC_ODP_TRACKER_ID', 'Optional. Turns on the Optimizely Data Platform tag (page views for every page).', 'Optional'],
   ['MARK_TOOLS_*', 'Optional. Lets Mark agents read and edit the project’s files.', 'Optional'],
 ];
 
