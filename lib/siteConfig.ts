@@ -109,11 +109,11 @@ export const siteConfig = {
       heading: 'Destinations',
       links: [
         { label: 'Day trip ideas', href: '/destinations/' },
-        { label: 'Events', href: `${ML}/explore/`, external: true },
+        { label: 'Events', href: '/destinations/' },
         { label: 'Family', href: '/destinations/' },
-        { label: 'Outdoors', href: `${ML}/explore/itineraries/`, external: true },
-        { label: 'Food & drink', href: `${ML}/explore/itineraries/`, external: true },
-        { label: 'By county', href: `${ML}/explore/all-counties/`, external: true },
+        { label: 'Outdoors', href: '/destinations/itineraries/' },
+        { label: 'Food & drink', href: '/destinations/itineraries/' },
+        { label: 'By county', href: '/destinations/all-counties/' },
       ],
     },
     {
