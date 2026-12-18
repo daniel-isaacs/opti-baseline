@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Bell, Clock, Star } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
+import RiderAccountLink from './rider/RiderAccountLink';
 import { siteConfig, type NavLink } from '@/lib/siteConfig';
 
 /**
@@ -47,20 +48,7 @@ const TopNav = () => {
           {rewardsLink.label}
         </UtilityLink>
         <span aria-hidden="true" className="h-[18px] w-px bg-[#c5d0dc]" />
-        <a
-          href={signInLink.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center gap-2 font-bold text-ml-navy"
-        >
-          <span aria-hidden="true" className="block h-[26px] w-[26px] overflow-hidden rounded-full bg-ml-control transition-colors group-hover:bg-ml-navy">
-            <svg width="26" height="26" viewBox="0 0 26 26" className="block fill-ml-navy transition-colors group-hover:fill-white">
-              <circle cx="13" cy="10.5" r="4.6" />
-              <path d="M3.5 28c0-7 4.3-11.6 9.5-11.6s9.5 4.6 9.5 11.6z" />
-            </svg>
-          </span>
-          <span className="underline-offset-4 group-hover:underline">{signInLink.label}</span>
-        </a>
+        <RiderAccountLink variant="desktop" link={signInLink} />
       </div>
     </div>
   );

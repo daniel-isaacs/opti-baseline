@@ -40,7 +40,8 @@ export const siteConfig = {
   schedulesLink: { label: 'Schedules', href: '/plan-a-trip/schedules/' } satisfies NavLink,
   alertsLink: { label: 'Alerts', href: '/plan-a-trip/train-status/' } satisfies NavLink,
   rewardsLink: { label: 'Rewards', href: 'https://socalexplorer.metrolinktrains.com/', external: true } satisfies NavLink,
-  signInLink: { label: 'Sign in', href: 'https://tickets.metrolinktrains.com/', external: true } satisfies NavLink,
+  /** Mock rider sign-in (app/[locale]/sign-in, lib/rider). The real ticket account is at https://tickets.metrolinktrains.com/. */
+  signInLink: { label: 'Sign in', href: '/sign-in' } satisfies NavLink,
 
   /** Audience tabs beside the logo. The first one is "this site" (active). */
   audienceTabs: [

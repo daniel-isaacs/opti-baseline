@@ -1,0 +1,53 @@
+type,action,hostname,page,title,search_term,campaign,search_clicked_content,value,ts,email
+email,sent,,,,,Thanksgiving Service Update 2026,,,2026-11-23T17:00:00Z,maria.delgado.rides@gmail.com
+email,open,,,,,Thanksgiving Service Update 2026,,,2026-11-23T19:42:10Z,maria.delgado.rides@gmail.com
+email,click,,,,,Thanksgiving Service Update 2026,,,2026-11-23T19:42:51Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/news/metrolink-to-operate-weekend-schedule-offer-$12-socal-day-pass-for-thanksgiving-holiday/,"Metrolink to Operate Weekend Schedule, Offer $12 SoCal Day Pass for Thanksgiving Holiday",,,,,2026-11-23T19:42:55Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/ticketsOverview/discounts/metrolink-$12-weekends/,Metrolink $12 Weekends,,,,,2026-11-23T19:44:30Z,maria.delgado.rides@gmail.com
+account,login,tickets.metrolinktrains.com,/login,Login,,,,,2026-11-24T14:02:15Z,maria.delgado.rides@gmail.com
+pageview,,tickets.metrolinktrains.com,/tickets,My Ticket Receipts,,,,,2026-11-24T14:02:40Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/train_status/,Train Status,,,,,2026-11-24T14:21:05Z,maria.delgado.rides@gmail.com
+navigation,search,metrolinktrains.com,/,Welcome to Metrolink,Fullerton station parking,,,,2026-11-25T01:12:00Z,maria.delgado.rides@gmail.com
+search,click,metrolinktrains.com,/search/,Search Results,Fullerton station parking,,https://metrolinktrains.com/rider-info/general-info/parking-at-train-stations/,,2026-11-25T01:12:30Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/rider-info/general-info/parking-at-train-stations/,Parking at Stations,,,,,2026-11-25T01:12:34Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/rider-info/general-info/stations/,Stations,,,,,2026-11-25T01:14:10Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/train_status/upcoming-advisories/,Know before you go,,,,,2026-11-30T14:04:00Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/train_status/,Train Status,,,,,2026-11-30T14:04:50Z,maria.delgado.rides@gmail.com
+navigation,search,metrolinktrains.com,/,Welcome to Metrolink,monthly pass autopay,,,,2026-12-01T01:20:00Z,maria.delgado.rides@gmail.com
+search,no_results,metrolinktrains.com,/search/,Search Results,monthly pass autopay,,,,2026-12-01T01:20:03Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/ticketsOverview/ticket-info/ticket-types/,Tickets & Fares,,,,,2026-12-01T01:21:00Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/customer-service/contact-info/,Customer Service,,,,,2026-12-01T01:23:30Z,maria.delgado.rides@gmail.com
+account,login,tickets.metrolinktrains.com,/login,Login,,,,,2026-12-02T14:01:00Z,maria.delgado.rides@gmail.com
+pageview,,tickets.metrolinktrains.com,/buy,Buy Tickets,,,,,2026-12-02T14:01:30Z,maria.delgado.rides@gmail.com
+web_form,impression,tickets.metrolinktrains.com,/buy,Buy Tickets,,Monthly Pass Checkout,,,2026-12-02T14:02:10Z,maria.delgado.rides@gmail.com
+web_form,submission,tickets.metrolinktrains.com,/buy,Buy Tickets,,Monthly Pass Checkout,,214.00,2026-12-02T14:05:45Z,maria.delgado.rides@gmail.com
+email,sent,,,,,Monthly Pass Purchase Receipt,,,2026-12-02T14:06:00Z,maria.delgado.rides@gmail.com
+email,open,,,,,Monthly Pass Purchase Receipt,,,2026-12-02T14:20:00Z,maria.delgado.rides@gmail.com
+pageview,,tickets.metrolinktrains.com,/tickets,My Ticket Receipts,,,,,2026-12-02T14:20:30Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/ticketsOverview/where-to-buy/contactless/,Contactless Payments,,,,,2026-12-03T01:35:00Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/ticketsOverview/where-to-buy/mobile-app/,Mobile App,,,,,2026-12-03T01:36:40Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/schedules/,Schedules,,,,,2026-12-07T14:03:00Z,maria.delgado.rides@gmail.com
+navigation,search,metrolinktrains.com,/schedules/,Schedules,Fullerton to Union Station schedule,,,,2026-12-07T14:03:40Z,maria.delgado.rides@gmail.com
+search,click,metrolinktrains.com,/search/,Search Results,Fullerton to Union Station schedule,,https://metrolinktrains.com/schedules/,,2026-12-07T14:03:50Z,maria.delgado.rides@gmail.com
+technical_document,download,metrolinktrains.com,/globalassets/schedules/orange-county-line-timetable.pdf,Orange County Line Timetable,,,,,2026-12-07T14:05:10Z,maria.delgado.rides@gmail.com
+email,sent,,,,,Holiday Rider Newsletter December 2026,,,2026-12-09T17:00:00Z,maria.delgado.rides@gmail.com
+email,open,,,,,Holiday Rider Newsletter December 2026,,,2026-12-09T18:30:20Z,maria.delgado.rides@gmail.com
+email,click,,,,,Holiday Rider Newsletter December 2026,,,2026-12-09T18:31:02Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/news/metrolink-announces-special-late-night-san-bernardino-line-service-for-countdown-nye-festival/,Metrolink Announces Special Late-Night San Bernardino Line Service for Countdown NYE Festival,,,,,2026-12-09T18:31:06Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/explore/,Explore,,,,,2026-12-09T18:33:20Z,maria.delgado.rides@gmail.com
+pageview,,socalexplorer.metrolinktrains.com,/,Metrolink Socal Explorer Program,,,,,2026-12-10T02:15:00Z,maria.delgado.rides@gmail.com
+pageview,,socalexplorer.metrolinktrains.com,/how-it-works,How It Works,,,,,2026-12-10T02:15:50Z,maria.delgado.rides@gmail.com
+pageview,,socalexplorer.metrolinktrains.com,/register,SoCal Explorer Registration,,,,,2026-12-10T02:16:40Z,maria.delgado.rides@gmail.com
+web_form,impression,socalexplorer.metrolinktrains.com,/register,SoCal Explorer Registration,,SoCal Explorer Registration,,,2026-12-10T02:16:45Z,maria.delgado.rides@gmail.com
+web_form,submission,socalexplorer.metrolinktrains.com,/register,SoCal Explorer Registration,,SoCal Explorer Registration,,,2026-12-10T02:19:10Z,maria.delgado.rides@gmail.com
+account,login,socalexplorer.metrolinktrains.com,/login,Sign in,,,,,2026-12-10T02:20:30Z,maria.delgado.rides@gmail.com
+account,login,tickets.metrolinktrains.com,/login,Login,,,,,2026-12-14T14:00:30Z,maria.delgado.rides@gmail.com
+pageview,,tickets.metrolinktrains.com,/tickets,My Ticket Receipts,,,,,2026-12-14T14:00:55Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/train_status/,Train Status,,,,,2026-12-14T14:01:30Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/schedules/,Schedules,,,,,2026-12-15T14:10:00Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/ticketsOverview/discounts/current-promotions/,Current Promotions,,,,,2026-12-15T14:11:15Z,maria.delgado.rides@gmail.com
+account,login,tickets.metrolinktrains.com,/login,Login,,,,,2026-12-16T14:00:20Z,maria.delgado.rides@gmail.com
+pageview,,tickets.metrolinktrains.com,/tickets,My Ticket Receipts,,,,,2026-12-16T14:00:45Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/train_status/,Train Status,,,,,2026-12-16T14:01:20Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/train_status/upcoming-advisories/,Know before you go,,,,,2026-12-16T14:02:05Z,maria.delgado.rides@gmail.com
+pageview,,metrolinktrains.com,/rider-info/general-info/maps/,Maps,,,,,2026-12-17T01:20:00Z,maria.delgado.rides@gmail.com

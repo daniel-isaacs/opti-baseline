@@ -26,7 +26,8 @@
     "site:new:local": "node --env-file=.env scripts/site-new-local.mjs",
     "mark-tools:token": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('base64url'))\"",
     "trips:build": "node scripts/trips/build-gtfs.mjs",
-    "test:trips": "node scripts/trips/test.mjs",
+    "test:trips": "node scripts/trips/test.mjs trips",
+    "test:rider": "node scripts/trips/test.mjs rider",
     "test:mark-tools": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"lib/mark-tools/__tests__/*.test.ts\""
   },
   "dependencies": {

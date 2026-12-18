@@ -78,6 +78,7 @@ export default function MtrTripHero({ content }: Props) {
     <section
       {...pa(compositionNode(content))}
       aria-label="Plan your trip"
+      data-ml-slot="hero"
       className="relative z-[5] bg-[linear-gradient(180deg,#003D73_0,#003D73_calc(100%-120px),#fff_calc(100%-120px))] pb-8 pt-8 lg:bg-[linear-gradient(180deg,#003D73_0,#003D73_calc(100%-144px),#fff_calc(100%-144px))] lg:pb-12 lg:pt-12"
     >
       {/* Photo layer */}
@@ -101,19 +102,21 @@ export default function MtrTripHero({ content }: Props) {
           <div className="flex max-w-[640px] flex-col gap-5 lg:gap-6">
             <h1 className="m-0 text-[34px] font-extrabold leading-[1.08] tracking-[-0.035em] !text-white [text-wrap:balance] sm:text-[48px] lg:text-[72px] lg:leading-[76px]">
               {content.HeadingHighlight ? (
-                <span {...pa('HeadingHighlight')} className="text-ml-yellow">
+                <span {...pa('HeadingHighlight')} data-ml-slot="hero-highlight" className="text-ml-yellow">
                   {content.HeadingHighlight}
                 </span>
               ) : null}{' '}
-              <span {...pa('Heading')}>{content.Heading}</span>
+              <span {...pa('Heading')} data-ml-slot="hero-heading">
+                {content.Heading}
+              </span>
             </h1>
             {content.Intro ? (
-              <p {...pa('Intro')} className="m-0 max-w-[520px] text-base font-medium leading-6 text-ml-soft [text-wrap:pretty] lg:text-xl lg:leading-7">
+              <p {...pa('Intro')} data-ml-slot="hero-intro" className="m-0 max-w-[520px] text-base font-medium leading-6 text-ml-soft [text-wrap:pretty] lg:text-xl lg:leading-7">
                 {content.Intro}
               </p>
             ) : null}
             {perks.length ? (
-              <ul {...pa('Perks')} className="flex flex-wrap items-center gap-x-6 gap-y-2 self-start rounded-2xl border border-white/25 bg-white/[.12] px-5 py-4">
+              <ul {...pa('Perks')} data-ml-slot="hero-perks" className="flex flex-wrap items-center gap-x-6 gap-y-2 self-start rounded-2xl border border-white/25 bg-white/[.12] px-5 py-4">
                 {perks.map((p) => (
                   <li key={p} className="flex items-center gap-2 whitespace-nowrap text-sm font-bold leading-6 text-white lg:text-base">
                     <span aria-hidden="true" className="h-2.5 w-2.5 flex-none rounded-full bg-ml-lime" />
@@ -126,6 +129,7 @@ export default function MtrTripHero({ content }: Props) {
               <a
                 {...anchorProps(content.CtaUrl)}
                 {...pa('CtaLabel')}
+                data-ml-slot="hero-cta"
                 className="inline-flex h-14 items-center self-start rounded-full bg-ml-yellow px-8 text-base font-extrabold text-ml-navy transition-colors hover:bg-white lg:h-16"
               >
                 {content.CtaLabel}

@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { SIGN_IN_PATH, signInHref } from '../lib/rider/cookies';
+import { signOutRider, useRider } from '../lib/rider/session';
 import { Icon } from './mtrUi';
 
 /**
@@ -114,6 +116,14 @@ export function MtrTripPlanner(props: PlannerProps) {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [line, setLine] = useState('all');
+  const rider = useRider();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Marks the hero as hydrated. The Optimizely Web campaign for signed-in riders rewrites the hero text, and text changed
+  // before React has hydrated it is thrown away again (hydration mismatch), so the campaign code waits for this marker.
+  useEffect(() => {
+    rootRef.current?.closest('[data-ml-slot="hero"]')?.setAttribute('data-ml-hydrated', '1');
+  }, []);
 
   // Pins on the map (another island) fill "To".
   useEffect(() => {
@@ -149,7 +159,7 @@ export function MtrTripPlanner(props: PlannerProps) {
     'h-16 w-full min-w-0 cursor-pointer appearance-none truncate border-0 bg-white pt-5 text-base font-bold text-ml-ink outline-none focus-visible:shadow-[inset_0_0_0_2px_#0075DE]';
 
   return (
-    <div id="plan" className="relative z-[6] scroll-mt-24 rounded-[24px] bg-white shadow-[0_30px_60px_-24px_rgba(0,30,60,.45)]">
+    <div ref={rootRef} id="plan" className="relative z-[6] scroll-mt-24 rounded-[24px] bg-white shadow-[0_30px_60px_-24px_rgba(0,30,60,.45)]">
       <div className="grid lg:grid-cols-[minmax(0,1fr)_clamp(420px,36vw,640px)]">
         {/* Planner */}
         <div className="flex min-w-0 flex-col">
@@ -249,11 +259,28 @@ export function MtrTripPlanner(props: PlannerProps) {
             </form>
           ) : tab === 'trips' ? (
             <div className="flex flex-col items-start gap-4 p-4 lg:min-h-[324px] lg:p-6">
-              <p className="m-0 text-xl font-extrabold text-ml-navy">Your trips, all in one place.</p>
-              <p className="m-0 max-w-md text-base font-medium text-ml-ink">Sign in to see upcoming trips, active tickets and the stations you saved.</p>
-              <a href={myTripsHref} className="ml-btn ml-btn-primary">
-                Sign in
-              </a>
+              {rider.signedIn ? (
+                <>
+                  <p className="m-0 text-xl font-extrabold text-ml-navy">{'Welcome back' + (rider.firstName ? ', ' + rider.firstName : '') + '.'}</p>
+                  <p className="m-0 max-w-md text-base font-medium text-ml-ink">Your saved trips and tickets live in your Metrolink account.</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a href={myTripsHref} className="ml-btn ml-btn-primary">
+                      View my tickets
+                    </a>
+                    <button type="button" onClick={signOutRider} className="ml-btn ml-btn-outline">
+                      Sign out
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="m-0 text-xl font-extrabold text-ml-navy">Your trips, all in one place.</p>
+                  <p className="m-0 max-w-md text-base font-medium text-ml-ink">Sign in to see upcoming trips, active tickets and the stations you saved.</p>
+                  <a href={signInHref(SIGN_IN_PATH, '/')} className="ml-btn ml-btn-primary">
+                    Sign in
+                  </a>
+                </>
+              )}
             </div>
           ) : (
             <div className="flex flex-col items-start gap-4 p-4 lg:min-h-[324px] lg:p-6">

@@ -3,6 +3,7 @@ import { Menu, ChevronDown, Search, X } from 'lucide-react';
 import { siteConfig } from '@/lib/siteConfig';
 import { getNavTree, type NavNode } from '@/lib/navTree';
 import ActiveLink from './ActiveLink';
+import RiderAccountLink from './rider/RiderAccountLink';
 
 /**
  * Metrolink main header (mockup v2):
@@ -93,15 +94,6 @@ function MobileItem({ node, depth = 0 }: { node: NavNode; depth?: number }) {
   );
 }
 
-function AccountAvatar({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true" className="block fill-ml-navy">
-      <circle cx="13" cy="10.5" r="4.6" />
-      <path d="M3.5 28c0-7 4.3-11.6 9.5-11.6s9.5 4.6 9.5 11.6z" />
-    </svg>
-  );
-}
-
 const MainNav = async ({ locale }: { locale?: string }) => {
   const tree = await getNavTree(locale);
   const exclude = new Set<string>(siteConfig.mainNavExclude);
@@ -147,17 +139,7 @@ const MainNav = async ({ locale }: { locale?: string }) => {
             <img src={siteConfig.logoSrc} alt={siteConfig.logoAlt} className="block h-6 w-auto" />
           </Link>
           <div className="flex items-center gap-1">
-            <a
-              href={siteConfig.signInLink.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={siteConfig.signInLink.label}
-              className="flex h-10 w-10 items-center justify-center"
-            >
-              <span className="block h-8 w-8 overflow-hidden rounded-full bg-ml-control">
-                <AccountAvatar size={32} />
-              </span>
-            </a>
+            <RiderAccountLink variant="mobile" link={siteConfig.signInLink} />
             <a href={siteConfig.search.action} aria-label="Search" className="flex h-10 w-10 items-center justify-center rounded-full text-ml-navy hover:bg-ml-mist">
               <Search size={22} strokeWidth={2.4} aria-hidden="true" />
             </a>
