@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { DEMO_RIDER } from '@/lib/rider/persona';
 import { signInRider, signOutRider, useRider } from '@/lib/rider/session';
 
@@ -11,7 +10,6 @@ import { signInRider, signOutRider, useRider } from '@/lib/rider/session';
  * "Existing riders" targets the cookie, so the home page hero changes on the way back.
  */
 export default function RiderSignIn({ returnTo }: { returnTo: string }) {
-  const router = useRouter();
   const { signedIn, firstName } = useRider();
   const [busy, setBusy] = useState(false);
   const rider = DEMO_RIDER;
@@ -19,7 +17,9 @@ export default function RiderSignIn({ returnTo }: { returnTo: string }) {
   const signIn = () => {
     setBusy(true);
     signInRider(rider);
-    router.push(returnTo);
+    // A full page load, not router.push: Optimizely Web evaluates the cookie audience when the page loads, so the
+    // home page must be loaded fresh to get the personalized hero. The short pause lets the queued ODP calls leave.
+    window.setTimeout(() => window.location.assign(returnTo), 400);
   };
 
   return (
@@ -48,7 +48,7 @@ export default function RiderSignIn({ returnTo }: { returnTo: string }) {
 
           {signedIn ? (
             <div className="flex flex-wrap items-center gap-3">
-              <button type="button" onClick={() => router.push(returnTo)} className="ml-btn ml-btn-primary">
+              <button type="button" onClick={() => window.location.assign(returnTo)} className="ml-btn ml-btn-primary">
                 Continue
               </button>
               <button type="button" onClick={signOutRider} className="ml-btn ml-btn-outline">
