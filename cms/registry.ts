@@ -49,6 +49,7 @@ import MtrCtaBanner, { MtrCtaBannerContentType } from './MtrCtaBanner';
 import MtrTripHero, { MtrTripHeroContentType } from './MtrTripHero';
 import MtrFindBar, { MtrFindBarContentType } from './MtrFindBar';
 import MtrScheduleList, { MtrScheduleListContentType } from './MtrScheduleList';
+import MtrTripResults, { MtrTripResultsContentType } from './MtrTripResults';
 import MtrTicketFinder, { MtrTicketFinderContentType } from './MtrTicketFinder';
 import MtrEventPromo, { MtrEventPromoContentType } from './MtrEventPromo';
 import MtrSupport, { MtrSupportContentType } from './MtrSupport';
@@ -149,6 +150,7 @@ export const registeredContentTypes = [
   MtrTripHeroContentType,
   MtrFindBarContentType,
   MtrScheduleListContentType,
+  MtrTripResultsContentType,
   MtrTicketFinderContentType,
   MtrEventPromoContentType,
   MtrSupportContentType,
@@ -191,6 +193,7 @@ initReactComponentRegistry({
     MtrTripHero,
     MtrFindBar,
     MtrScheduleList,
+    MtrTripResults,
     MtrTicketFinder,
     MtrEventPromo,
     MtrSupport,
